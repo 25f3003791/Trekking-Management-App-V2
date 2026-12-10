@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Trailblaze - curated Himalayan and Western Ghats treks. Discover trails, book seats and manage your trekking journey." />
+  <meta name="theme-color" content="#123f33" />
+  <title>Trailblaze · Trekking Management</title>
+  <script>
+    (function () {
+      try {
+        var d = localStorage.getItem("tma.design");
+        var t = localStorage.getItem("tma.theme");
+        document.documentElement.dataset.design = d === "advanced" ? "advanced" : "simple";
+        document.documentElement.dataset.theme = t === "dark" ? "dark" : "light";
+        document.documentElement.style.colorScheme = t === "dark" ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.design = "simple";
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml" />
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}" />
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/icon-180.png') }}" />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fonts/fonts.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/advanced.css', v='20261209b') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/backgrounds.css', v='20261209i') }}" />
+
+  <script defer src="{{ url_for('static', filename='vendor/vue.global.prod.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/utils.js', v='20261208f') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/store.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/components/experience.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/components/base.js', v='20261208e') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/components/trek.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/components/three.js', v='20261208e') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/views/public.js', v='20261208f') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/views/advanced.js', v='20261209a') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/three/ambient.js', v='20261209i') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/views/auth.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/views/user.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/views/staff.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/views/admin.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js").catch(function () { /* offline shell is optional */ });
+      });
+    }
+  </script>
+</head>
+<body>
+  <div id="trail-ambient" class="trail-ambient" aria-hidden="true"><canvas></canvas></div>
+  <div id="app">
+    <div class="boot-splash">
+      <div class="boot-mark">
+        <svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+          <path d="M6 50 L24 18 L36 38 L44 26 L58 50 Z" fill="#123f33"/>
+          <circle cx="47" cy="15" r="6" fill="#d9b26a"/>
+        </svg>
+      </div>
+      <p class="boot-title">Trailblaze</p>
+      <p class="boot-copy">Loading the trail map…</p>
+    </div>
+  </div>
+  <noscript>
+    <div style="padding:2rem;font-family:sans-serif">Trailblaze needs JavaScript enabled to run the Vue interface.</div>
+  </noscript>
+</body>
+</html>

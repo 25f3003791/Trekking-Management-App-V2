@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.env
+
+instance/
+!instance/.gitkeep
+*.sqlite3
+*.sqlite3-journal
+*.log
+
+node_modules/
+tests_output/
+screenshots/
